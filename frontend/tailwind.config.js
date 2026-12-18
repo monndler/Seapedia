@@ -7,20 +7,40 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Hanken Grotesk Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ['"Bricolage Grotesque Variable"', '"Hanken Grotesk Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        // Deep sea blue. Replaces the old orange scale across the app.
+        brand: {
+          50: "#ECF5F8",
+          100: "#D5E8EF",
+          200: "#ABD2E0",
+          300: "#78B5CC",
+          400: "#3E94B3",
+          500: "#0B6F94",
+          600: "#0B5A78",
+          700: "#094A63",
+          800: "#083B4F",
+          900: "#072C3B",
+        },
+        // Buoy coral. Reserved for discounts, stock warnings and the cart count.
+        coral: {
+          50: "#FDF0EB",
+          100: "#FADDD2",
+          500: "#D8502A",
+          600: "#C4411B",
+          700: "#A33516",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
-          50:  "#fff7ed",
-          100: "#ffedd5",
-          500: "#f97316",
-          600: "#ea580c",
-          700: "#c2410c",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -47,10 +67,17 @@ export default {
           foreground: "hsl(var(--popover-foreground))",
         },
       },
+      // One squarer radius scale for the whole app. Pages that ask for
+      // rounded-2xl or rounded-3xl get a tighter corner without edits.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        sm: "2px",
+        DEFAULT: "4px",
+        md: "4px",
+        lg: "6px",
+        xl: "8px",
+        "2xl": "10px",
+        "3xl": "12px",
+        "4xl": "12px",
       },
     },
   },

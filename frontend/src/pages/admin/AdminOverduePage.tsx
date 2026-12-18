@@ -118,7 +118,7 @@ const AdminOverduePage = () => {
             </p>
           </div>
           <div className="text-right shrink-0">
-            <p className="font-black text-lg text-orange-500">
+            <p className="font-black text-lg text-brand-500">
               {formatRupiah(Number(order.totalAmount))}
             </p>
             <p className="text-xs text-muted-foreground">
@@ -262,7 +262,7 @@ const AdminOverduePage = () => {
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
         </div>
       ) : totalOverdue === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 border border-dashed rounded-2xl text-center bg-muted/10">

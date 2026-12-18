@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { ShoppingBag, ChevronRight, Loader2, X } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const statusConfig: Record <OrderStatus,
   { label: string; color: string }
@@ -15,7 +16,7 @@ const statusConfig: Record <OrderStatus,
   PAID: { label: "Paid", color: "bg-blue-100 text-blue-700" },
   PROCESSING: { label: "Processing", color: "bg-purple-100 text-purple-700" },
   READY_FOR_PICKUP: { label: "Ready for Pickup", color: "bg-indigo-100 text-indigo-700" },
-  ON_DELIVERY: { label: "On Delivery", color: "bg-orange-100 text-orange-700" },
+  ON_DELIVERY: { label: "On Delivery", color: "bg-brand-100 text-brand-700" },
   DELIVERED: { label: "Delivered", color: "bg-teal-100 text-teal-700" },
   COMPLETED: { label: "Completed", color: "bg-green-100 text-green-700" },
   CANCELLED: { label: "Cancelled", color: "bg-red-100 text-red-700" },
@@ -63,13 +64,14 @@ const OrdersPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+      <BackButton fallback="/buyer/dashboard"/>
       <h1 className="text-2xl font-bold text-foreground mb-6">My Orders</h1>
 
       {orders.length === 0 ? (
@@ -77,7 +79,7 @@ const OrdersPage = () => {
           <ShoppingBag className="w-16 h-16 text-muted-foreground/20 mb-4" />
           <p className="text-muted-foreground">No orders yet.</p>
           <Button
-            className="mt-4 bg-orange-500 hover:bg-orange-600"
+            className="mt-4 bg-brand-500 hover:bg-brand-600"
             onClick={() => navigate("/products")}
           >
             Start Shopping
@@ -151,7 +153,7 @@ const OrdersPage = () => {
                   <div className="flex items-center justify-between pt-3 border-t border-border">
                     <div>
                       <p className="text-xs text-muted-foreground">Total</p>
-                      <p className="font-bold text-orange-500">
+                      <p className="font-bold text-brand-500">
                         {formatRupiah(Number(order.totalAmount))}
                       </p>
                     </div>

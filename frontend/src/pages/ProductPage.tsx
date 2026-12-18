@@ -6,17 +6,7 @@ import ProductCard from "../components/product/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2, PackageX, Search, X } from "lucide-react";
-
-const categoryIcons: Record<string, string> = {
-  "Electronics": "https://img.icons8.com/fluency/32/smartphone.png",
-  "Fashion": "https://img.icons8.com/fluency/32/t-shirt.png",
-  "Food & Beverage": "https://img.icons8.com/fluency/32/noodles.png",
-  "Books": "https://img.icons8.com/fluency/32/books.png",
-  "Sports": "https://img.icons8.com/fluency/32/football.png",
-  "Beauty": "https://img.icons8.com/fluency/32/lipstick.png",
-  "Home & Living": "https://img.icons8.com/fluency/32/home.png",
-  "Toys": "https://img.icons8.com/fluency/32/teddy-bear.png",
-};
+import BackButton from "@/components/common/BackButton";
 
 const ProductsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -103,63 +93,54 @@ const ProductsPage = () => {
     setSearchParams({});
   };
 
+  const activeCategory = categories.find((c) => c.id === selectedCategory);
+
+  const chip = (active: boolean) =>
+    `rounded-md border px-3 py-1.5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+      active
+        ? "border-brand-600 bg-brand-600 text-white"
+        : "border-input bg-card text-foreground hover:border-brand-600 hover:text-brand-600"
+    }`;
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <BackButton fallback="/"/>
+      <h1 className="text-3xl font-bold">
+        {activeCategory ? activeCategory.name : search ? `Results for “${search}”` : "All products"}
+      </h1>
 
-      <h1 className="text-2xl font-bold text-foreground mb-6">All Products</h1>
+      <div className="mt-6 flex flex-col gap-5">
+        <div className="relative max-w-xl">
+          <label htmlFor="product-search" className="sr-only">Search products</label>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            id="product-search"
+            placeholder="Search products"
+            value={search}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            className="pl-9 pr-9"
+          />
+          {search && (
+            <button
+              onClick={() => handleSearchChange("")}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
 
-      {/* Search bar — single one, Navbar search feeds into this via URL */}
-      <div className="relative mb-5">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-        <Input
-          placeholder="Search products..."
-          value={search}
-          onChange={(e) => handleSearchChange(e.target.value)}
-          className="pl-9 pr-9 rounded-full border-input"
-        />
-        {search && (
-          <button
-            onClick={() => handleSearchChange("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
-
-      {/* Category filter pills with CDN icons */}
-      <div className="mb-6">
-        <p className="text-sm font-semibold text-foreground mb-3">Categories</p>
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => handleCategoryChange("")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
-              selectedCategory === ""
-                ? "bg-orange-500 text-white border-orange-500"
-                : "border-border text-muted-foreground hover:border-orange-400 hover:text-orange-500 bg-background"
-            }`}
-          >
+        <div role="group" aria-label="Categories" className="flex flex-wrap gap-2">
+          <button onClick={() => handleCategoryChange("")} className={chip(selectedCategory === "")}>
             All
           </button>
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
-                selectedCategory === cat.id
-                  ? "bg-orange-500 text-white border-orange-500"
-                  : "border-border text-muted-foreground hover:border-orange-400 hover:text-orange-500 bg-background"
-              }`}
+              className={chip(selectedCategory === cat.id)}
             >
-              {categoryIcons[cat.name] ? (
-                <img
-                  src={categoryIcons[cat.name]}
-                  alt={cat.name}
-                  className="w-4 h-4 object-contain"
-                />
-              ) : (
-                <span className="w-4 h-4 rounded-full bg-orange-100 inline-block" />
-              )}
               {cat.name}
             </button>
           ))}
@@ -168,67 +149,61 @@ const ProductsPage = () => {
         {(search || selectedCategory) && (
           <button
             onClick={handleClear}
-            className="mt-3 text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
+            className="flex w-fit items-center gap-1 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
           >
-            <X className="w-3 h-3" /> Clear all filters
+            <X className="h-3.5 w-3.5" /> Clear filters
           </button>
         )}
       </div>
 
-      {/* Products grid */}
-      {isLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
-        </div>
-      ) : products.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed rounded-2xl bg-muted/20">
-          <PackageX className="w-16 h-16 text-muted-foreground/20 mb-4" />
-          <p className="text-muted-foreground font-medium">No products found.</p>
-          <p className="text-sm text-muted-foreground mt-1">
-            Try adjusting your search or filters.
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-4"
-            onClick={handleClear}
-          >
-            Clear filters
-          </Button>
-        </div>
-      ) : (
-        <>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+      <div className="mt-8">
+        {isLoading ? (
+          <div className="flex items-center justify-center py-20" role="status" aria-label="Loading products">
+            <Loader2 className="h-8 w-8 animate-spin text-brand-600" />
           </div>
-
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-8">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={page === 1}
-              >
-                Previous
-              </Button>
-              <span className="text-sm text-muted-foreground px-2">
-                Page {page} of {totalPages}
-              </span>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                disabled={page === totalPages}
-              >
-                Next
-              </Button>
+        ) : products.length === 0 ? (
+          <div className="flex flex-col items-center rounded-lg border border-dashed border-border py-20 text-center">
+            <PackageX className="mb-4 h-12 w-12 text-muted-foreground/50" aria-hidden="true" />
+            <p className="font-semibold">No products match your search</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Try a different word or remove a filter.
+            </p>
+            <Button variant="outline" className="mt-5" onClick={handleClear}>
+              Clear filters
+            </Button>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
             </div>
-          )}
-        </>
-      )}
+
+            {totalPages > 1 && (
+              <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={page === 1}
+                >
+                  Previous
+                </Button>
+                <span className="px-2 text-sm text-muted-foreground tabular">
+                  Page {page} of {totalPages}
+                </span>
+                <Button
+                  variant="outline"
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={page === totalPages}
+                >
+                  Next
+                </Button>
+              </nav>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 };

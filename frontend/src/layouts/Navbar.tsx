@@ -4,6 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useCart } from "../hooks/useCart";
+import Logo from "@/components/common/Logo";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,212 +14,204 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 import {
-  Search, ShoppingCart, Bell, LogOut, LayoutDashboard,
-  RefreshCw, Wallet, ShoppingBag, MapPin, Plus,
+  Search, ShoppingCart, LogOut, LayoutDashboard,
+  Wallet, ShoppingBag, MapPin, Plus,
   TrendingUp, Truck, Users, Tag,
 } from "lucide-react";
 import { toast } from "sonner";
 
-const roleBadgeColor: Record<string, string> = {
-  BUYER: "bg-blue-100 text-blue-700",
-  SELLER: "bg-green-100 text-green-700",
-  DRIVER: "bg-yellow-100 text-yellow-700",
-  ADMIN: "bg-red-100 text-red-700",
-};
+const roleLabel = (role: string) => role.charAt(0) + role.slice(1).toLowerCase();
 
 const Navbar = () => {
   const { isAuthenticated, user, logout, activeRole } = useAuth();
   const navigate = useNavigate();
-const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const { itemCount } = useCart();
 
   const handleLogout = () => {
     logout();
-    toast.success("Logged out successfully.");
+    toast.success("Logged out.");
     navigate("/");
   };
 
-const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-  if (e.key === "Enter" && searchQuery.trim()) {
-    navigate(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
-    setSearchQuery("");
-  }
-};
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    navigate(q ? `/products?search=${encodeURIComponent(q)}` : "/products");
+  };
+
+  const searchField = (
+    <form onSubmit={handleSearch} role="search" className="relative w-full">
+      <label htmlFor="site-search" className="sr-only">Search products</label>
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <input
+        id="site-search"
+        type="search"
+        placeholder="Search products"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="h-10 w-full rounded-md border border-input bg-card pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30"
+      />
+    </form>
+  );
 
   return (
-    <nav className="bg-background/80 backdrop-blur-md border-b border-border/60 sticky top-0 z-50 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center gap-6">
+          <Logo className="shrink-0" />
 
-          {/* Logo */}
-          <Link to="/" className="flex items-center shrink-0 group">
-            <span className="text-2xl font-black text-orange-500 tracking-tight transition-transform duration-300 group-hover:scale-[1.02]">
-              SEA<span className="text-foreground font-semibold">PEDIA</span>
-            </span>
-          </Link>
+          <div className="hidden max-w-xl flex-1 md:block">{searchField}</div>
 
-          {/* Search
-          <div className="hidden md:flex flex-1 max-w-md mx-8">
-            <div className="relative w-full group">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4 transition-colors group-focus-within:text-orange-500" />
-              <input
-  type="text"
-  placeholder="Search products..."
-  value={searchQuery}
-  onChange={(e) => setSearchQuery(e.target.value)}
-  onKeyDown={handleSearch}
-  className="w-full pl-9 pr-4 py-2 border border-input rounded-full text-sm bg-muted/40 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
-/>
-            </div>
-          </div> */}
+          <nav aria-label="Main" className="ml-auto flex items-center gap-1">
+            <Link
+              to="/products"
+              className="hidden rounded-md px-3 py-2 text-sm font-semibold text-foreground hover:bg-muted sm:block"
+            >
+              Products
+            </Link>
 
-          {/* Actions */}
-          <div className="flex items-center gap-2">
             {isAuthenticated ? (
               <>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
-                  className="relative transition-transform active:scale-95 hover:text-orange-500" 
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative"
                   onClick={() => navigate("/cart")}
+                  aria-label={itemCount > 0 ? `Cart, ${itemCount} items` : "Cart"}
                 >
-                  <ShoppingCart className="w-5 h-5" />
+                  <ShoppingCart className="h-5 w-5" />
                   {itemCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-orange-500 text-white text-xs rounded-full flex items-center justify-center font-bold animate-pulse-glow">
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-coral-600 px-1 text-[10px] font-bold leading-none text-white tabular">
                       {itemCount > 99 ? "99+" : itemCount}
                     </span>
                   )}
                 </Button>
 
-                <Button variant="ghost" size="icon" className="transition-transform active:scale-95 hover:text-orange-500">
-                  <Bell className="w-5 h-5" />
-                </Button>
-
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="flex items-center gap-2 px-2 hover:bg-muted/50 transition-colors rounded-full">
-                      <Avatar className="w-8 h-8 border border-orange-500/20">
-                        <AvatarFallback className="bg-gradient-to-tr from-orange-500 to-amber-500 text-white text-sm font-bold">
+                    <Button variant="ghost" className="h-10 gap-2 px-2">
+                      <Avatar className="h-7 w-7">
+                        <AvatarFallback className="bg-brand-600 text-xs font-bold text-white">
                           {user?.name.charAt(0).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
-                      <div className="hidden md:flex flex-col items-start text-left">
-                        <span className="text-sm font-medium max-w-24 truncate leading-none">
+                      <span className="hidden flex-col items-start text-left md:flex">
+                        <span className="max-w-28 truncate text-sm font-semibold leading-tight">
                           {user?.name}
                         </span>
                         {activeRole && (
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded-full mt-0.5 font-medium leading-none tracking-wide ${roleBadgeColor[activeRole]}`}>
-                            {activeRole}
+                          <span className="text-xs font-normal leading-tight text-muted-foreground">
+                            {roleLabel(activeRole)}
                           </span>
                         )}
-                      </div>
+                      </span>
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-52">
-  <DropdownMenuLabel>
-    <p className="text-sm font-medium truncate">{user?.name}</p>
-    <p className="text-xs text-muted-foreground truncate font-normal">{user?.email}</p>
-  </DropdownMenuLabel>
-  <DropdownMenuSeparator />
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>
+                      <p className="truncate text-sm font-semibold">{user?.name}</p>
+                      <p className="truncate text-xs font-normal text-muted-foreground">{user?.email}</p>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
 
-  {/* Role-specific dashboard link */}
-  <DropdownMenuItem onClick={() => {
-    if (activeRole === "SELLER") navigate("/seller/store");
-    else if (activeRole === "DRIVER") navigate("/driver/dashboard");
-    else if (activeRole === "ADMIN") navigate("/admin/dashboard");
-    else navigate("/buyer/dashboard");
-  }}>
-    <LayoutDashboard className="w-4 h-4 mr-2" />
-    Dashboard
-  </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => {
+                      if (activeRole === "SELLER") navigate("/seller/store");
+                      else if (activeRole === "DRIVER") navigate("/driver/dashboard");
+                      else if (activeRole === "ADMIN") navigate("/admin/dashboard");
+                      else navigate("/buyer/dashboard");
+                    }}>
+                      <LayoutDashboard className="mr-2 h-4 w-4" />
+                      Dashboard
+                    </DropdownMenuItem>
 
-  {/* Role-specific menu items */}
-  {activeRole === "BUYER" && (
-    <>
-      <DropdownMenuItem onClick={() => navigate("/wallet")}>
-        <Wallet className="w-4 h-4 mr-2" />
-        My Wallet
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => navigate("/orders")}>
-        <ShoppingBag className="w-4 h-4 mr-2" />
-        My Orders
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => navigate("/addresses")}>
-        <MapPin className="w-4 h-4 mr-2" />
-        My Addresses
-      </DropdownMenuItem>
-    </>
-  )}
+                    {activeRole === "BUYER" && (
+                      <>
+                        <DropdownMenuItem onClick={() => navigate("/wallet")}>
+                          <Wallet className="mr-2 h-4 w-4" />
+                          My Wallet
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => navigate("/orders")}>
+                          <ShoppingBag className="mr-2 h-4 w-4" />
+                          My Orders
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => navigate("/addresses")}>
+                          <MapPin className="mr-2 h-4 w-4" />
+                          My Addresses
+                        </DropdownMenuItem>
+                      </>
+                    )}
 
-  {activeRole === "SELLER" && (
-    <>
-      <DropdownMenuItem onClick={() => navigate("/seller/orders")}>
-        <ShoppingBag className="w-4 h-4 mr-2" />
-        Pesanan Masuk
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => navigate("/seller/products/create")}>
-        <Plus className="w-4 h-4 mr-2" />
-        Tambah Produk
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => navigate("/seller/reports")}>
-        <TrendingUp className="w-4 h-4 mr-2" />
-        Laporan
-      </DropdownMenuItem>
-    </>
-  )}
+                    {activeRole === "SELLER" && (
+                      <>
+                        <DropdownMenuItem onClick={() => navigate("/seller/orders")}>
+                          <ShoppingBag className="mr-2 h-4 w-4" />
+                          Pesanan Masuk
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => navigate("/seller/products/create")}>
+                          <Plus className="mr-2 h-4 w-4" />
+                          Tambah Produk
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => navigate("/seller/reports")}>
+                          <TrendingUp className="mr-2 h-4 w-4" />
+                          Laporan
+                        </DropdownMenuItem>
+                      </>
+                    )}
 
-  {activeRole === "DRIVER" && (
-    <>
-      <DropdownMenuItem onClick={() => navigate("/driver/jobs")}>
-        <Truck className="w-4 h-4 mr-2" />
-        Available Jobs
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => navigate("/wallet")}>
-        <Wallet className="w-4 h-4 mr-2" />
-        Earnings Wallet
-      </DropdownMenuItem>
-    </>
-  )}
+                    {activeRole === "DRIVER" && (
+                      <>
+                        <DropdownMenuItem onClick={() => navigate("/driver/jobs")}>
+                          <Truck className="mr-2 h-4 w-4" />
+                          Available Jobs
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => navigate("/wallet")}>
+                          <Wallet className="mr-2 h-4 w-4" />
+                          Earnings Wallet
+                        </DropdownMenuItem>
+                      </>
+                    )}
 
-  {activeRole === "ADMIN" && (
-    <>
-      <DropdownMenuItem onClick={() => navigate("/admin/users")}>
-        <Users className="w-4 h-4 mr-2" />
-        Kelola User
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => navigate("/admin/vouchers")}>
-        <Tag className="w-4 h-4 mr-2" />
-        Voucher & Promo
-      </DropdownMenuItem>
-    </>
-  )}
+                    {activeRole === "ADMIN" && (
+                      <>
+                        <DropdownMenuItem onClick={() => navigate("/admin/users")}>
+                          <Users className="mr-2 h-4 w-4" />
+                          Kelola User
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => navigate("/admin/vouchers")}>
+                          <Tag className="mr-2 h-4 w-4" />
+                          Voucher & Promo
+                        </DropdownMenuItem>
+                      </>
+                    )}
 
-  <DropdownMenuSeparator />
-  <DropdownMenuItem
-    onClick={handleLogout}
-    className="text-red-500 focus:text-red-500"
-  >
-    <LogOut className="w-4 h-4 mr-2" />
-    Logout
-  </DropdownMenuItem>
-</DropdownMenuContent>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={handleLogout}
+                      className="text-coral-600 focus:text-coral-600"
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Log out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
                 </DropdownMenu>
               </>
             ) : (
               <>
-                <Button variant="ghost" asChild className="hover:text-orange-500">
-                  <Link to="/login">Login</Link>
+                <Button variant="ghost" asChild>
+                  <Link to="/login">Log in</Link>
                 </Button>
-                <Button asChild className="bg-orange-500 hover:bg-orange-600 text-white rounded-full transition-all duration-300 shadow-sm hover:shadow-orange-500/20 hover:shadow-lg">
-                  <Link to="/register">Register</Link>
+                <Button asChild>
+                  <Link to="/register">Sign up</Link>
                 </Button>
               </>
             )}
-          </div>
-
+          </nav>
         </div>
+
+        <div className="pb-3 md:hidden">{searchField}</div>
       </div>
-    </nav>
+    </header>
   );
 };
 

@@ -126,7 +126,7 @@ const CreateStorePage = () => {
                   placeholder="Tell buyers what your store is about..."
                   rows={3}
                   maxLength={500}
-                  className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none transition-colors"
+                  className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 resize-none transition-colors"
                 />
                 <p className="text-xs text-muted-foreground text-right">
                   {form.description.length}/500

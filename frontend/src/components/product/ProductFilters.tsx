@@ -49,7 +49,7 @@ const ProductFilters = ({
             size="sm"
             variant={selectedCategory === "" ? "default" : "outline"}
             onClick={() => onCategoryChange("")}
-            className={selectedCategory === "" ? "bg-orange-500 hover:bg-orange-600" : ""}
+            className={selectedCategory === "" ? "bg-brand-500 hover:bg-brand-600" : ""}
           >
             All
           </Button>
@@ -59,7 +59,7 @@ const ProductFilters = ({
               size="sm"
               variant={selectedCategory === cat.id ? "default" : "outline"}
               onClick={() => onCategoryChange(cat.id)}
-              className={selectedCategory === cat.id ? "bg-orange-500 hover:bg-orange-600" : ""}
+              className={selectedCategory === cat.id ? "bg-brand-500 hover:bg-brand-600" : ""}
             >
               {cat.iconUrl && (
                 <span className="mr-1">{cat.iconUrl}</span>

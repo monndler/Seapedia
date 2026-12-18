@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { Product } from "../../types/productTypes";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Star, ShoppingCart } from "lucide-react";
+import { Star, ImageOff } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
@@ -10,73 +8,57 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const primaryImage = product.images?.find((img) => img.isPrimary) || product.images?.[0];
+  const soldOut = product.stock === 0;
 
   const avgRating = product.reviews?.length
     ? product.reviews.reduce((sum, r) => sum + r.rating, 0) / product.reviews.length
     : null;
 
   return (
-    <Link to={`/products/${product.store?.slug}/${product.slug}`} className="block h-full group">
-      <Card className="cursor-pointer border border-border hover:border-orange-500/40 rounded-2xl overflow-hidden h-full shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col bg-card">
-        <CardContent className="p-0 flex flex-col h-full flex-1">
-          {/* Image Container */}
-          <div className="relative bg-muted/40 aspect-square overflow-hidden border-b border-border/50 flex items-center justify-center p-3 bg-grid-pattern">
-            {primaryImage ? (
-              <img
-                src={primaryImage.url}
-                alt={product.name}
-                className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <ShoppingCart className="w-8 h-8 text-muted-foreground/15 transition-transform duration-300 group-hover:scale-110" />
-              </div>
-            )}
-            {product.stock === 0 && (
-              <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-[1px] flex items-center justify-center">
-                <Badge variant="destructive" className="font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full">
-                  Out of Stock
-                </Badge>
-              </div>
-            )}
+    <Link
+      to={`/products/${product.store?.slug}/${product.slug}`}
+      className="group block h-full rounded-lg border border-border bg-card outline-none transition-colors hover:border-brand-600 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <div className="relative aspect-square overflow-hidden rounded-t-lg border-b border-border bg-white">
+        {primaryImage ? (
+          <img
+            src={primaryImage.url}
+            alt={product.name}
+            loading="lazy"
+            className={`h-full w-full object-contain p-2 ${soldOut ? "opacity-50 grayscale" : ""}`}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-muted">
+            <ImageOff className="h-7 w-7 text-muted-foreground/50" aria-hidden="true" />
           </div>
+        )}
+        {soldOut && (
+          <span className="absolute left-2 top-2 rounded-md bg-coral-600 px-2 py-0.5 text-xs font-semibold text-white">
+            Sold out
+          </span>
+        )}
+      </div>
 
-          {/* Info Block */}
-          <div className="p-3.5 flex flex-col flex-grow justify-between gap-2.5">
-            <div className="space-y-1">
-              <span className="text-[10px] text-muted-foreground/80 font-bold uppercase tracking-wider">
-                {product.store?.name}
-              </span>
-              <h4 className="text-xs font-bold text-foreground line-clamp-2 leading-snug group-hover:text-orange-500 transition-colors">
-                {product.name}
-              </h4>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-sm font-black text-orange-500">
-                Rp {Number(product.price).toLocaleString("id-ID")}
-              </p>
-
-              <div className="flex items-center justify-between pt-2 border-t border-border/50">
-                {avgRating ? (
-                  <div className="flex items-center gap-1">
-                    <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-                    <span className="text-[10px] font-bold text-muted-foreground">
-                      {avgRating.toFixed(1)} <span className="text-muted-foreground/50 font-normal">({product.reviews?.length})</span>
-                    </span>
-                  </div>
-                ) : (
-                  <span className="text-[9px] text-muted-foreground/60 font-medium">No reviews</span>
-                )}
-                
-                <span className="text-[9px] px-2 py-0.5 rounded-full font-bold bg-orange-500/5 text-orange-600 border border-orange-500/10">
-                  Buy →
-                </span>
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="flex flex-col gap-1 p-3">
+        <p className="truncate text-xs text-muted-foreground">{product.store?.name}</p>
+        <h3 className="line-clamp-2 min-h-[2.5rem] font-sans text-sm font-semibold leading-snug tracking-normal text-foreground group-hover:text-brand-600">
+          {product.name}
+        </h3>
+        <p className="mt-1 font-heading text-base font-bold text-foreground tabular">
+          Rp {Number(product.price).toLocaleString("id-ID")}
+        </p>
+        <p className="flex items-center gap-1 text-xs text-muted-foreground">
+          {avgRating ? (
+            <>
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+              <span className="font-semibold text-foreground tabular">{avgRating.toFixed(1)}</span>
+              <span className="tabular">({product.reviews?.length})</span>
+            </>
+          ) : (
+            "No reviews yet"
+          )}
+        </p>
+      </div>
     </Link>
   );
 };

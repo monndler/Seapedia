@@ -22,6 +22,7 @@ import {
 import { walletService } from "../../services/walletService";
 import { Wallet as WalletType } from "../../types/walletTypes";
 import { voucherService } from "../../services/voucherService";
+import BackButton from "@/components/common/BackButton";
 
 interface StoreGroup {
   store: { id: string; name: string; slug: string };
@@ -31,8 +32,16 @@ interface StoreGroup {
 const PPN_RATE = 0.12;
 const formatRupiah = (n: number) => `Rp ${Number(n).toLocaleString("id-ID")}`;
 
-const DELIVERY_OPTIONS: { value: DeliveryMethod; label: string; note: string }[] = [
-  { value: "INSTANT", label: "Instant", note: "Sampai hari ini juga, biaya paling tinggi" },
+const DELIVERY_OPTIONS: {
+  value: DeliveryMethod;
+  label: string;
+  note: string;
+}[] = [
+  {
+    value: "INSTANT",
+    label: "Instant",
+    note: "Sampai hari ini juga, biaya paling tinggi",
+  },
   { value: "NEXT_DAY", label: "Next Day", note: "Sampai besok" },
   { value: "REGULAR", label: "Regular", note: "2-4 hari, biaya paling hemat" },
 ];
@@ -42,7 +51,10 @@ const baseFeeByWeight = (totalWeightGrams: number) => {
   return Math.max(base, 5000);
 };
 
-const calculateDeliveryFee = (totalWeightGrams: number, method: DeliveryMethod) => {
+const calculateDeliveryFee = (
+  totalWeightGrams: number,
+  method: DeliveryMethod,
+) => {
   const base = baseFeeByWeight(totalWeightGrams);
   if (method === "INSTANT") return base + 15000;
   if (method === "NEXT_DAY") return base + 5000;
@@ -63,7 +75,8 @@ const CheckoutPage = () => {
   const [voucherDiscount, setVoucherDiscount] = useState(0);
   const [voucherId, setVoucherId] = useState<string | undefined>();
   const [isValidatingVoucher, setIsValidatingVoucher] = useState(false);
-  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("REGULAR");
+  const [deliveryMethod, setDeliveryMethod] =
+    useState<DeliveryMethod>("REGULAR");
 
   useEffect(() => {
     const init = async () => {
@@ -113,12 +126,14 @@ const CheckoutPage = () => {
   // Calculate for selected store
   const activeItems = activeGroup?.items ?? [];
   const subtotal = activeItems.reduce(
-    (sum: number, item: any) => sum + Number(item.product.price) * item.quantity,
-    0
+    (sum: number, item: any) =>
+      sum + Number(item.product.price) * item.quantity,
+    0,
   );
   const totalWeight = activeItems.reduce(
-    (sum: number, item: any) => sum + Number(item.product.weight) * item.quantity,
-    0
+    (sum: number, item: any) =>
+      sum + Number(item.product.weight) * item.quantity,
+    0,
   );
   const deliveryFee = calculateDeliveryFee(totalWeight, deliveryMethod);
   const taxAmount = Math.round(subtotal * PPN_RATE);
@@ -130,10 +145,15 @@ const CheckoutPage = () => {
     if (!voucherCode) return;
     setIsValidatingVoucher(true);
     try {
-      const result = await voucherService.validateVoucher(voucherCode, subtotal);
+      const result = await voucherService.validateVoucher(
+        voucherCode,
+        subtotal,
+      );
       setVoucherDiscount(result.discount);
       setVoucherId(result.voucher.id);
-      toast.success(`Voucher applied! You save ${formatRupiah(result.discount)}`);
+      toast.success(
+        `Voucher applied! You save ${formatRupiah(result.discount)}`,
+      );
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Invalid voucher.");
       setVoucherDiscount(0);
@@ -174,7 +194,7 @@ const CheckoutPage = () => {
 
       await refreshCart();
       toast.success("Order placed successfully! 🎉");
-      navigate(`/orders/${order.id}`);
+      navigate(`/orders/${order.id}`, { replace: true });
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Failed to place order.");
     } finally {
@@ -185,7 +205,7 @@ const CheckoutPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
@@ -195,7 +215,10 @@ const CheckoutPage = () => {
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
         <ShoppingBag className="w-16 h-16 text-muted-foreground/20" />
         <p className="text-muted-foreground">Your cart is empty.</p>
-        <Button onClick={() => navigate("/products")} className="bg-orange-500 hover:bg-orange-600">
+        <Button
+          onClick={() => navigate("/products")}
+          className="bg-brand-500 hover:bg-brand-600"
+        >
           Browse Products
         </Button>
       </div>
@@ -204,15 +227,17 @@ const CheckoutPage = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <BackButton fallback="cart" />
       <h1 className="text-2xl font-bold text-foreground mb-6">Checkout</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
-
           {storeGroupList.length > 1 && (
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm">Select Store to Checkout</CardTitle>
+                <CardTitle className="text-sm">
+                  Select Store to Checkout
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {storeGroupList.map((group) => (
@@ -221,12 +246,14 @@ const CheckoutPage = () => {
                     onClick={() => setSelectedStoreId(group.store.id)}
                     className={`w-full flex items-center gap-3 p-3 rounded-lg border-2 transition-colors text-left ${
                       selectedStoreId === group.store.id
-                        ? "border-orange-500 bg-orange-50"
-                        : "border-border hover:border-orange-300"
+                        ? "border-brand-500 bg-brand-50"
+                        : "border-border hover:border-brand-300"
                     }`}
                   >
                     <ShoppingBag className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-sm font-medium">{group.store.name}</span>
+                    <span className="text-sm font-medium">
+                      {group.store.name}
+                    </span>
                     <Badge variant="outline" className="ml-auto text-xs">
                       {group.items.length} items
                     </Badge>
@@ -239,7 +266,7 @@ const CheckoutPage = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-orange-500" />
+                <MapPin className="w-4 h-4 text-brand-500" />
                 Delivery Address
               </CardTitle>
             </CardHeader>
@@ -264,21 +291,26 @@ const CheckoutPage = () => {
                     onClick={() => setSelectedAddress(addr.id)}
                     className={`w-full text-left p-3 rounded-lg border-2 transition-colors ${
                       selectedAddress === addr.id
-                        ? "border-orange-500 bg-orange-50"
-                        : "border-border hover:border-orange-300"
+                        ? "border-brand-500 bg-brand-50"
+                        : "border-border hover:border-brand-300"
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-sm font-semibold">{addr.label}</span>
+                      <span className="text-sm font-semibold">
+                        {addr.label}
+                      </span>
                       {addr.isDefault && (
-                        <Badge className="bg-orange-500 text-white text-xs border-none">
+                        <Badge className="bg-brand-500 text-white text-xs border-none">
                           Default
                         </Badge>
                       )}
                     </div>
-                    <p className="text-sm text-foreground">{addr.recipientName}</p>
+                    <p className="text-sm text-foreground">
+                      {addr.recipientName}
+                    </p>
                     <p className="text-xs text-muted-foreground">
-                      {addr.street}, {addr.city}, {addr.province} {addr.postalCode}
+                      {addr.street}, {addr.city}, {addr.province}{" "}
+                      {addr.postalCode}
                     </p>
                   </button>
                 ))
@@ -289,7 +321,7 @@ const CheckoutPage = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
-                <Truck className="w-4 h-4 text-orange-500" />
+                <Truck className="w-4 h-4 text-brand-500" />
                 Delivery Method
               </CardTitle>
             </CardHeader>
@@ -302,13 +334,13 @@ const CheckoutPage = () => {
                     onClick={() => setDeliveryMethod(opt.value)}
                     className={`text-left p-3 rounded-lg border-2 transition-colors ${
                       deliveryMethod === opt.value
-                        ? "border-orange-500 bg-orange-50"
-                        : "border-border hover:border-orange-300"
+                        ? "border-brand-500 bg-brand-50"
+                        : "border-border hover:border-brand-300"
                     }`}
                   >
                     <p className="text-sm font-semibold">{opt.label}</p>
                     <p className="text-xs text-muted-foreground">{opt.note}</p>
-                    <p className="text-xs font-medium text-orange-500 mt-1">
+                    <p className="text-xs font-medium text-brand-500 mt-1">
                       {formatRupiah(fee)}
                     </p>
                   </button>
@@ -344,10 +376,11 @@ const CheckoutPage = () => {
                       {item.product.name}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {formatRupiah(Number(item.product.price))} × {item.quantity}
+                      {formatRupiah(Number(item.product.price))} ×{" "}
+                      {item.quantity}
                     </p>
                   </div>
-                  <p className="text-sm font-semibold text-orange-500 shrink-0">
+                  <p className="text-sm font-semibold text-brand-500 shrink-0">
                     {formatRupiah(Number(item.product.price) * item.quantity)}
                   </p>
                 </div>
@@ -366,11 +399,10 @@ const CheckoutPage = () => {
                 placeholder="Add notes for the seller..."
                 rows={2}
                 maxLength={200}
-                className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
+                className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 resize-none"
               />
             </CardContent>
           </Card>
-
         </div>
 
         <div className="lg:col-span-1">
@@ -386,7 +418,12 @@ const CheckoutPage = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">
-                    Delivery Fee ({DELIVERY_OPTIONS.find((o) => o.value === deliveryMethod)?.label})
+                    Delivery Fee (
+                    {
+                      DELIVERY_OPTIONS.find((o) => o.value === deliveryMethod)
+                        ?.label
+                    }
+                    )
                   </span>
                   <span>{formatRupiah(deliveryFee)}</span>
                 </div>
@@ -397,7 +434,9 @@ const CheckoutPage = () => {
               </div>
 
               <div className="border-t border-border pt-3">
-                <p className="text-xs font-medium text-foreground mb-2">Voucher Code</p>
+                <p className="text-xs font-medium text-foreground mb-2">
+                  Voucher Code
+                </p>
                 <div className="flex gap-2">
                   <Input
                     placeholder="Enter code"
@@ -438,7 +477,9 @@ const CheckoutPage = () => {
               <div className="border-t border-border pt-2">
                 <div className="flex justify-between font-bold">
                   <span>Total</span>
-                  <span className="text-orange-500">{formatRupiah(totalAmount)}</span>
+                  <span className="text-brand-500">
+                    {formatRupiah(totalAmount)}
+                  </span>
                 </div>
               </div>
 
@@ -476,7 +517,7 @@ const CheckoutPage = () => {
               )}
 
               <Button
-                className="w-full bg-orange-500 hover:bg-orange-600"
+                className="w-full bg-brand-500 hover:bg-brand-600"
                 onClick={handlePlaceOrder}
                 disabled={
                   isPlacing ||

@@ -14,6 +14,7 @@ import {
   Loader2,
   Search,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const formatRupiah = (n: number) =>
   `Rp ${Number(n).toLocaleString("id-ID")}`;
@@ -70,19 +71,20 @@ const VoucherPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+      <BackButton fallback="/buyer/dashboard"/>
       <h1 className="text-2xl font-bold text-foreground mb-6">
         My Vouchers
       </h1>
 
       {/* Voucher checker */}
-      <Card className="mb-6 border-orange-200 bg-orange-50">
+      <Card className="mb-6 border-brand-200 bg-brand-50">
         <CardContent className="p-4">
           <h2 className="text-sm font-semibold text-foreground mb-3">
             Check a Voucher Code
@@ -104,7 +106,7 @@ const VoucherPage = () => {
             <Button
               onClick={handleValidate}
               disabled={validating}
-              className="bg-orange-500 hover:bg-orange-600 shrink-0"
+              className="bg-brand-500 hover:bg-brand-600 shrink-0"
             >
               {validating ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -154,12 +156,12 @@ const VoucherPage = () => {
             return (
               <Card
                 key={voucher.id}
-                className="border-2 border-dashed border-orange-200 hover:border-orange-400 transition-colors"
+                className="border-2 border-dashed border-brand-200 hover:border-brand-400 transition-colors"
               >
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between mb-3">
-                    <div className="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center">
-                      <Tag className="w-5 h-5 text-orange-500" />
+                    <div className="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center">
+                      <Tag className="w-5 h-5 text-brand-500" />
                     </div>
                     {isExpiringSoon && (
                       <Badge className="bg-red-100 text-red-600 border-none text-xs">
@@ -172,7 +174,7 @@ const VoucherPage = () => {
                     <p className="font-mono text-lg font-bold text-foreground">
                       {voucher.code}
                     </p>
-                    <p className="text-orange-500 font-semibold text-sm">
+                    <p className="text-brand-500 font-semibold text-sm">
                       {voucher.type === "PERCENTAGE"
                         ? `${voucher.value}% off`
                         : `${formatRupiah(voucher.value)} off`}
@@ -207,7 +209,7 @@ const VoucherPage = () => {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="w-full border-orange-300 text-orange-500 hover:bg-orange-50"
+                    className="w-full border-brand-300 text-brand-500 hover:bg-brand-50"
                     onClick={() => handleCopy(voucher.code)}
                   >
                     <Copy className="w-3 h-3 mr-1" /> Copy Code

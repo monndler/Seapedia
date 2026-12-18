@@ -35,7 +35,7 @@ const roleGradients: Record<string, string> = {
   ADMIN: "from-red-500 to-rose-600",
   SELLER: "from-green-500 to-emerald-600",
   BUYER: "from-blue-500 to-indigo-600",
-  DRIVER: "from-yellow-500 to-orange-500",
+  DRIVER: "from-yellow-500 to-brand-500",
 };
 
 interface DeleteModalProps {
@@ -53,7 +53,7 @@ const DeleteModal = ({ user, onConfirm, onCancel, isLoading }: DeleteModalProps)
       onClick={onCancel}
     />
     {/* Modal */}
-    <div className="relative bg-card border border-border rounded-2xl shadow-2xl max-w-md w-full p-6 animate-fade-up">
+    <div className="relative bg-card border border-border rounded-2xl shadow-2xl max-w-md w-full p-6">
       <button
         onClick={onCancel}
         className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
@@ -208,7 +208,7 @@ const AdminUsersPage = () => {
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <div className="bg-orange-100 text-orange-700 text-sm font-bold px-3 py-1.5 rounded-xl">
+          <div className="bg-brand-100 text-brand-700 text-sm font-bold px-3 py-1.5 rounded-xl">
             {totalItems} pengguna
           </div>
         </div>
@@ -226,7 +226,7 @@ const AdminUsersPage = () => {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="pl-10 h-11 rounded-xl border-border/60 focus:border-orange-500"
+            className="pl-10 h-11 rounded-xl border-border/60 focus:border-brand-500"
           />
           {search && (
             <button
@@ -245,7 +245,7 @@ const AdminUsersPage = () => {
       {/* Users List */}
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
           <p className="text-sm text-muted-foreground">Memuat pengguna...</p>
         </div>
       ) : users.length === 0 ? (
@@ -418,7 +418,7 @@ const AdminUsersPage = () => {
                   onClick={() => setPage(pageNum)}
                   className={`w-9 h-9 rounded-lg text-sm font-semibold transition-colors ${
                     page === pageNum
-                      ? "bg-orange-500 text-white"
+                      ? "bg-brand-500 text-white"
                       : "text-muted-foreground hover:bg-muted"
                   }`}
                 >

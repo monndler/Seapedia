@@ -17,6 +17,7 @@ import {
   Loader2,
   X,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 // Quick top-up amount presets
 const PRESETS = [10000, 50000, 100000, 250000, 500000, 1000000];
@@ -126,35 +127,35 @@ const WalletPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
+      <BackButton fallback="/dashboard"/>
       <h1 className="text-2xl font-bold text-foreground mb-6">My Wallet</h1>
 
       {/* Balance card */}
-      <Card className="bg-gradient-to-br from-orange-500 to-orange-600 text-white border-none mb-6">
+      <Card className="bg-gradient-to-br from-brand-500 to-brand-600 text-white border-none mb-6">
         <CardContent className="p-6">
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <WalletIcon className="w-5 h-5 text-orange-200" />
-                <p className="text-orange-200 text-sm">Available Balance</p>
+                <WalletIcon className="w-5 h-5 text-brand-200" />
+                <p className="text-brand-200 text-sm">Available Balance</p>
               </div>
               <p className="text-4xl font-bold tracking-tight">
                 {formatRupiah(Number(wallet?.balance ?? 0))}
               </p>
-              <p className="text-orange-200 text-xs mt-2">
+              <p className="text-brand-200 text-xs mt-2">
                 SEAPEDIA Wallet · {wallet?.id.slice(0, 8).toUpperCase()}
               </p>
             </div>
             <Button
               onClick={() => setShowTopUp(true)}
-              className="bg-white text-orange-600 hover:bg-orange-50 shrink-0"
+              className="bg-white text-brand-600 hover:bg-brand-50 shrink-0"
               size="sm"
             >
               <Plus className="w-4 h-4 mr-1" />
@@ -194,8 +195,8 @@ const WalletPage = () => {
                       onClick={() => setTopUpAmount(String(preset))}
                       className={`px-3 py-2 text-xs rounded-lg border transition-colors font-medium ${
                         topUpAmount === String(preset)
-                          ? "border-orange-500 bg-orange-50 text-orange-600"
-                          : "border-border hover:border-orange-300 text-foreground"
+                          ? "border-brand-500 bg-brand-50 text-brand-600"
+                          : "border-border hover:border-brand-300 text-foreground"
                       }`}
                     >
                       {formatRupiah(preset)}
@@ -236,7 +237,7 @@ const WalletPage = () => {
                   </div>
                   <div className="flex justify-between mt-1 pt-1 border-t border-border font-semibold">
                     <span>New Balance</span>
-                    <span className="text-orange-500">
+                    <span className="text-brand-500">
                       {formatRupiah(
                         Number(wallet?.balance ?? 0) + Number(topUpAmount)
                       )}
@@ -257,7 +258,7 @@ const WalletPage = () => {
                   Cancel
                 </Button>
                 <Button
-                  className="flex-1 bg-orange-500 hover:bg-orange-600"
+                  className="flex-1 bg-brand-500 hover:bg-brand-600"
                   onClick={handleTopUp}
                   disabled={isToppingUp || !topUpAmount}
                 >

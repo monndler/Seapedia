@@ -13,6 +13,7 @@ import {
   ArrowUp,
   ArrowDown,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const formatRupiah = (n: number) =>
   `Rp ${Number(n).toLocaleString("id-ID")}`;
@@ -52,7 +53,7 @@ const ReportPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
@@ -94,8 +95,8 @@ const ReportPage = () => {
       label: "Total Orders",
       value: summary.totalOrders,
       icon: ShoppingBag,
-      color: "text-orange-500",
-      bg: "bg-orange-50",
+      color: "text-brand-500",
+      bg: "bg-brand-50",
       sub: `${summary.completedOrders} completed`,
     },
     {
@@ -109,6 +110,7 @@ const ReportPage = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <BackButton fallback="/seller/store"/>
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-foreground">
           Store Report
@@ -164,7 +166,7 @@ const ReportPage = () => {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-orange-500" />
+              <BarChart3 className="w-4 h-4 text-brand-500" />
               Revenue Last 6 Months
             </CardTitle>
           </CardHeader>
@@ -177,7 +179,7 @@ const ReportPage = () => {
                   </span>
                   <div className="flex-1 bg-muted rounded-full h-2 overflow-hidden">
                     <div
-                      className="h-full bg-orange-500 rounded-full transition-all"
+                      className="h-full bg-brand-500 rounded-full transition-all"
                       style={{
                         width: `${(m.revenue / maxRevenue) * 100}%`,
                       }}
@@ -196,7 +198,7 @@ const ReportPage = () => {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-orange-500" />
+              <TrendingUp className="w-4 h-4 text-brand-500" />
               Top Products
             </CardTitle>
           </CardHeader>
@@ -219,7 +221,7 @@ const ReportPage = () => {
                           : index === 1
                           ? "bg-gray-100 text-gray-600"
                           : index === 2
-                          ? "bg-orange-100 text-orange-600"
+                          ? "bg-brand-100 text-brand-600"
                           : "bg-muted text-muted-foreground"
                       }`}
                     >
@@ -269,7 +271,7 @@ const ReportPage = () => {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold text-orange-500">
+                    <p className="font-semibold text-brand-500">
                       {formatRupiah(Number(order.totalAmount))}
                     </p>
                     <Badge

@@ -13,6 +13,7 @@ import {
   Store,
   Loader2,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const formatRupiah = (amount: number) =>
   `Rp ${Number(amount).toLocaleString("id-ID")}`;
@@ -25,37 +26,37 @@ const CartPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
-
+  
   const items = cart?.items ?? [];
-
+  
   // Group items by store
   interface StoreGroup {
-  store: { id: string; name: string; slug: string };
-  items: typeof items;
-}
-
-const storeGroups: Record<string, StoreGroup> = {};
-
-for (const item of items) {
-  const storeId = item.product.store.id;
-  if (!storeGroups[storeId]) {
-    storeGroups[storeId] = {
-      store: item.product.store,
-      items: [],
-    };
+    store: { id: string; name: string; slug: string };
+    items: typeof items;
   }
-  storeGroups[storeId].items.push(item);
-}
-
+  
+  const storeGroups: Record<string, StoreGroup> = {};
+  
+  for (const item of items) {
+    const storeId = item.product.store.id;
+    if (!storeGroups[storeId]) {
+      storeGroups[storeId] = {
+        store: item.product.store,
+        items: [],
+      };
+    }
+    storeGroups[storeId].items.push(item);
+  }
+  
   const subtotal = items.reduce(
     (sum, item) => sum + Number(item.product.price) * item.quantity,
     0
   );
-
+  
   const handleUpdate = async (itemId: string, quantity: number) => {
     try {
       await updateItem(itemId, quantity);
@@ -63,7 +64,7 @@ for (const item of items) {
       toast.error(err.response?.data?.message || "Failed to update cart.");
     }
   };
-
+  
   const handleRemove = async (itemId: string) => {
     try {
       await removeItem(itemId);
@@ -72,7 +73,7 @@ for (const item of items) {
       toast.error("Failed to remove item.");
     }
   };
-
+  
   const handleClear = async () => {
     try {
       await clearCart();
@@ -81,9 +82,10 @@ for (const item of items) {
       toast.error("Failed to clear cart.");
     }
   };
-
+  
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <BackButton fallback="/products"/>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-foreground">
           My Cart{" "}
@@ -115,7 +117,7 @@ for (const item of items) {
             Browse products and add them to your cart.
           </p>
           <Button
-            className="bg-orange-500 hover:bg-orange-600"
+            className="bg-brand-500 hover:bg-brand-600"
             onClick={() => navigate("/products")}
           >
             Browse Products
@@ -160,7 +162,7 @@ for (const item of items) {
                         {/* Product info */}
                         <div className="flex-1 min-w-0">
                           <p
-                            className="text-sm font-medium text-foreground line-clamp-2 cursor-pointer hover:text-orange-500"
+                            className="text-sm font-medium text-foreground line-clamp-2 cursor-pointer hover:text-brand-500"
                             onClick={() =>
                               navigate(
                                 `/products/${item.product.store.slug}/${item.product.slug}`
@@ -169,7 +171,7 @@ for (const item of items) {
                           >
                             {item.product.name}
                           </p>
-                          <p className="text-orange-500 font-semibold text-sm mt-1">
+                          <p className="text-brand-500 font-semibold text-sm mt-1">
                             {formatRupiah(Number(item.product.price))}
                           </p>
 
@@ -262,13 +264,13 @@ for (const item of items) {
 
                 <div className="flex justify-between font-bold text-base mb-4">
                   <span>Estimated Total</span>
-                  <span className="text-orange-500">
+                  <span className="text-brand-500">
                     {formatRupiah(subtotal)}
                   </span>
                 </div>
 
                 <Button
-                  className="w-full bg-orange-500 hover:bg-orange-600"
+                  className="w-full bg-brand-500 hover:bg-brand-600"
                   onClick={() => navigate("/checkout")}
                 >
                   Proceed to Checkout{" "}

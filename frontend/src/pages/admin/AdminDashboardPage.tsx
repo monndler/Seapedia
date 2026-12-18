@@ -27,7 +27,7 @@ const statusColors: Record<string, string> = {
   PAID: "bg-blue-500",
   PROCESSING: "bg-purple-500",
   READY_FOR_PICKUP: "bg-indigo-500",
-  ON_DELIVERY: "bg-orange-500",
+  ON_DELIVERY: "bg-brand-500",
   DELIVERED: "bg-teal-500",
   COMPLETED: "bg-green-500",
   CANCELLED: "bg-red-500",
@@ -111,9 +111,9 @@ const AdminDashboardPage = () => {
       value: stats.totalOrders,
       sub: `+${stats.newOrdersThisMonth} bulan ini`,
       icon: ShoppingBag,
-      color: "text-orange-600",
-      bg: "bg-orange-50",
-      border: "border-orange-100",
+      color: "text-brand-600",
+      bg: "bg-brand-50",
+      border: "border-brand-100",
     },
     {
       label: "Revenue (Completed)",
@@ -138,7 +138,7 @@ const AdminDashboardPage = () => {
       label: "Kelola Voucher",
       desc: "Buat & kelola kode diskon",
       icon: Tag,
-      color: "bg-orange-500 hover:bg-orange-600",
+      color: "bg-brand-500 hover:bg-brand-600",
       path: "/admin/vouchers",
     },
     {
@@ -278,7 +278,7 @@ const AdminDashboardPage = () => {
             <div className="space-y-3">
               {recentUsers.map((user: any) => (
                 <div key={user.id} className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center shrink-0 text-white font-black text-sm">
+                  <div className="w-9 h-9 bg-gradient-to-br from-brand-400 to-red-500 rounded-full flex items-center justify-center shrink-0 text-white font-black text-sm">
                     {user.name.charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -348,7 +348,7 @@ const AdminDashboardPage = () => {
                   >
                     {statusLabels[order.status] ?? order.status}
                   </span>
-                  <p className="font-black text-orange-500">
+                  <p className="font-black text-brand-500">
                     {formatRupiah(Number(order.totalAmount))}
                   </p>
                 </div>

@@ -97,7 +97,7 @@ else navigate("/dashboard");
 
         {/* Header */}
         <div className="text-center mb-8">
-          <span className="text-3xl font-bold text-orange-500">
+          <span className="text-3xl font-bold text-brand-500">
             SEA<span className="text-foreground">PEDIA</span>
           </span>
           <h2 className="text-xl font-bold text-foreground mt-4">
@@ -119,7 +119,7 @@ else navigate("/dashboard");
                 key={config.role}
                 className={`border-2 transition-all cursor-pointer ${
                   isActive
-                    ? "border-orange-500 shadow-md"
+                    ? "border-brand-500 shadow-md"
                     : hasRole
                     ? config.bg
                     : "opacity-40 cursor-not-allowed border-border"
@@ -129,10 +129,10 @@ else navigate("/dashboard");
                 <CardContent className="p-5">
                   <div className="flex items-start gap-4">
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
-                      isActive ? "bg-orange-100" : "bg-white"
+                      isActive ? "bg-brand-100" : "bg-white"
                     }`}>
                       <config.icon className={`w-6 h-6 ${
-                        isActive ? "text-orange-500" : config.color
+                        isActive ? "text-brand-500" : config.color
                       }`} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -141,7 +141,7 @@ else navigate("/dashboard");
                           {config.label}
                         </h3>
                         {isActive && (
-                          <span className="text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full">
+                          <span className="text-xs bg-brand-500 text-white px-2 py-0.5 rounded-full">
                             Active
                           </span>
                         )}
@@ -162,7 +162,7 @@ else navigate("/dashboard");
                       size="sm"
                       className={`w-full mt-4 ${
                         isActive
-                          ? "bg-orange-500 hover:bg-orange-600"
+                          ? "bg-brand-500 hover:bg-brand-600"
                           : "bg-white border border-input hover:bg-muted text-foreground"
                       }`}
                       disabled={loading === config.role}
@@ -191,7 +191,7 @@ else navigate("/dashboard");
           <CardContent className="p-4 text-center">
             <p className="text-sm text-muted-foreground">
               Want to register as a Seller or Driver?{" "}
-              <span className="text-orange-500 font-medium cursor-pointer hover:underline">
+              <span className="text-brand-500 font-medium cursor-pointer hover:underline">
                 Apply here
               </span>{" "}
               — coming in Phase 2.

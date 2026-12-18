@@ -15,6 +15,7 @@ import {
   X,
   Loader2,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const EMPTY_FORM: AddressInput = {
   label: "",
@@ -120,13 +121,14 @@ const AddressPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
+      <BackButton fallback="/buyer/dashboard"/>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-foreground">My Addresses</h1>
         <Button
@@ -135,7 +137,7 @@ const AddressPage = () => {
             setEditingId(null);
             setShowForm(true);
           }}
-          className="bg-orange-500 hover:bg-orange-600"
+          className="bg-brand-500 hover:bg-brand-600"
           size="sm"
         >
           <Plus className="w-4 h-4 mr-1" /> Add Address
@@ -278,7 +280,7 @@ const AddressPage = () => {
                   <Button
                     type="submit"
                     disabled={isSaving}
-                    className="flex-1 bg-orange-500 hover:bg-orange-600"
+                    className="flex-1 bg-brand-500 hover:bg-brand-600"
                   >
                     {isSaving ? "Saving..." : "Save Address"}
                   </Button>
@@ -299,7 +301,7 @@ const AddressPage = () => {
             </p>
             <Button
               size="sm"
-              className="mt-4 bg-orange-500 hover:bg-orange-600"
+              className="mt-4 bg-brand-500 hover:bg-brand-600"
               onClick={() => setShowForm(true)}
             >
               <Plus className="w-4 h-4 mr-1" /> Add Your First Address
@@ -313,7 +315,7 @@ const AddressPage = () => {
               key={address.id}
               className={`border-2 transition-colors ${
                 address.isDefault
-                  ? "border-orange-500"
+                  ? "border-brand-500"
                   : "border-border"
               }`}
             >
@@ -325,7 +327,7 @@ const AddressPage = () => {
                         {address.label}
                       </span>
                       {address.isDefault && (
-                        <Badge className="bg-orange-500 text-white text-xs border-none">
+                        <Badge className="bg-brand-500 text-white text-xs border-none">
                           Default
                         </Badge>
                       )}

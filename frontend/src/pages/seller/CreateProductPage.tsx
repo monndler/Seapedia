@@ -163,7 +163,7 @@ const CreateProductPage = () => {
   if (isFetching) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 flex flex-col items-center justify-center text-center">
-        <span className="w-8 h-8 border-2 border-orange-200 border-t-orange-500 rounded-full animate-spin mb-4" />
+        <span className="w-8 h-8 border-2 border-brand-200 border-t-brand-500 rounded-full animate-spin mb-4" />
         <p className="text-sm text-muted-foreground">Memuat data produk...</p>
       </div>
     );
@@ -183,8 +183,8 @@ const CreateProductPage = () => {
         </button>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center">
-              <Package className="w-6 h-6 text-orange-500" />
+            <div className="w-12 h-12 bg-brand-100 rounded-2xl flex items-center justify-center">
+              <Package className="w-6 h-6 text-brand-500" />
             </div>
             <div>
               <h1 className="text-xl font-black text-foreground">
@@ -255,7 +255,7 @@ const CreateProductPage = () => {
         <Card className="border-border/60">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-bold flex items-center gap-2">
-              <Package className="w-4 h-4 text-orange-500" />
+              <Package className="w-4 h-4 text-brand-500" />
               Informasi Produk
             </CardTitle>
           </CardHeader>
@@ -272,7 +272,7 @@ const CreateProductPage = () => {
                 placeholder="Contoh: Udang Segar 500g"
                 required
                 minLength={3}
-                className="rounded-xl border-border/60 focus:border-orange-500"
+                className="rounded-xl border-border/60 focus:border-brand-500"
               />
             </div>
 
@@ -288,7 +288,7 @@ const CreateProductPage = () => {
                 onChange={handleChange}
                 rows={4}
                 placeholder="Ceritakan detail produkmu — ukuran, kondisi, keunggulan, dll."
-                className="w-full px-3 py-2.5 border border-input rounded-xl text-sm bg-background focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 resize-none"
+                className="w-full px-3 py-2.5 border border-input rounded-xl text-sm bg-background focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 resize-none"
               />
             </div>
 
@@ -302,7 +302,7 @@ const CreateProductPage = () => {
                 value={form.categoryId}
                 onChange={handleChange}
                 required
-                className="w-full px-3 py-2.5 border border-input rounded-xl text-sm bg-background focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                className="w-full px-3 py-2.5 border border-input rounded-xl text-sm bg-background focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
               >
                 <option value="">Pilih kategori produk</option>
                 {categories.map((cat) => (
@@ -339,7 +339,7 @@ const CreateProductPage = () => {
                     placeholder="50000"
                     required
                     min={1}
-                    className="pl-10 rounded-xl border-border/60 focus:border-orange-500"
+                    className="pl-10 rounded-xl border-border/60 focus:border-brand-500"
                   />
                 </div>
               </div>
@@ -356,7 +356,7 @@ const CreateProductPage = () => {
                   placeholder="100"
                   required
                   min={0}
-                  className="rounded-xl border-border/60 focus:border-orange-500"
+                  className="rounded-xl border-border/60 focus:border-brand-500"
                 />
               </div>
             </div>
@@ -374,7 +374,7 @@ const CreateProductPage = () => {
                 placeholder="500"
                 required
                 min={1}
-                className="rounded-xl border-border/60 focus:border-orange-500"
+                className="rounded-xl border-border/60 focus:border-brand-500"
               />
               <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <AlertCircle className="w-3 h-3" />
@@ -418,7 +418,7 @@ const CreateProductPage = () => {
                     placeholder={`URL Gambar ${index + 1}${index === 0 ? " (utama)" : ""}`}
                     value={img.url}
                     onChange={(e) => handleImageChange(index, e.target.value)}
-                    className="flex-1 rounded-xl border-border/60 focus:border-orange-500"
+                    className="flex-1 rounded-xl border-border/60 focus:border-brand-500"
                   />
                   <button
                     type="button"
@@ -445,7 +445,7 @@ const CreateProductPage = () => {
                 variant="outline"
                 size="sm"
                 onClick={addImage}
-                className="w-full border-dashed rounded-xl border-border/60 hover:border-orange-400 hover:text-orange-500"
+                className="w-full border-dashed rounded-xl border-border/60 hover:border-brand-400 hover:text-brand-500"
               >
                 <Plus className="w-4 h-4 mr-1.5" />
                 Tambah Gambar
@@ -470,7 +470,7 @@ const CreateProductPage = () => {
           <Button
             type="submit"
             disabled={isLoading}
-            className="flex-1 bg-orange-500 hover:bg-orange-600 rounded-xl font-bold"
+            className="flex-1 bg-brand-500 hover:bg-brand-600 rounded-xl font-bold"
           >
             {isLoading ? (
               <>

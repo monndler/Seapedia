@@ -70,9 +70,9 @@ const DriverDashboardPage = () => {
       label: "Pengiriman Selesai",
       value: earnings?.completedDeliveries ?? 0,
       icon: CheckCircle,
-      color: "text-orange-600",
-      bg: "bg-orange-50",
-      border: "border-orange-100",
+      color: "text-brand-600",
+      bg: "bg-brand-50",
+      border: "border-brand-100",
     },
     {
       label: "Status",
@@ -88,7 +88,7 @@ const DriverDashboardPage = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
 
       {/* Hero Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-yellow-500 via-orange-500 to-amber-500 rounded-3xl p-8 text-white shadow-xl">
+      <div className="relative overflow-hidden bg-gradient-to-br from-yellow-500 via-brand-500 to-amber-500 rounded-3xl p-8 text-white shadow-xl">
         <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full -translate-y-1/3 translate-x-1/3" />
         <div className="absolute bottom-0 left-1/4 w-32 h-32 bg-white/5 rounded-full translate-y-1/2" />
         <div className="absolute right-6 bottom-4 opacity-10">
@@ -129,7 +129,7 @@ const DriverDashboardPage = () => {
               className={`px-5 py-2.5 rounded-full font-bold text-sm border-2 transition-all ${
                 isOnline
                   ? "bg-white/20 border-white/40 text-white hover:bg-white/30"
-                  : "bg-white text-orange-600 border-white hover:bg-orange-50"
+                  : "bg-white text-brand-600 border-white hover:bg-brand-50"
               }`}
             >
               {isOnline ? "⏸ Offline" : "▶ Online"}
@@ -139,7 +139,7 @@ const DriverDashboardPage = () => {
           {/* CTA Button */}
           <Button
             onClick={() => navigate("/driver/jobs")}
-            className="bg-white text-orange-600 hover:bg-orange-50 font-black rounded-full px-6 py-3 shadow-lg"
+            className="bg-white text-brand-600 hover:bg-brand-50 font-black rounded-full px-6 py-3 shadow-lg"
             size="lg"
             disabled={!isOnline}
           >

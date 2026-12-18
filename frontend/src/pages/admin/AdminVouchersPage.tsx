@@ -16,6 +16,7 @@ import {
   X,
   Loader2,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const formatRupiah = (n: number) =>
   `Rp ${Number(n).toLocaleString("id-ID")}`;
@@ -167,6 +168,7 @@ const AdminVouchersPage = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <BackButton fallback="/admin/dashboard"/>
       <div className="mb-7">
         <h1 className="text-2xl font-black text-foreground tracking-tight">
           Vouchers & Promos
@@ -212,7 +214,7 @@ const AdminVouchersPage = () => {
             </p>
             <Button
               size="sm"
-              className="bg-orange-500 hover:bg-orange-600"
+              className="bg-brand-500 hover:bg-brand-600"
               onClick={() => setShowVoucherForm(true)}
             >
               <Plus className="w-4 h-4 mr-1" /> Create Voucher
@@ -260,7 +262,7 @@ const AdminVouchersPage = () => {
                               type: e.target.value as any,
                             }))
                           }
-                          className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-orange-500"
+                          className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-brand-500"
                         >
                           <option value="PERCENTAGE">Percentage (%)</option>
                           <option value="FIXED">Fixed (Rp)</option>
@@ -362,7 +364,7 @@ const AdminVouchersPage = () => {
                       <Button
                         type="submit"
                         disabled={isSaving}
-                        className="flex-1 bg-orange-500 hover:bg-orange-600"
+                        className="flex-1 bg-brand-500 hover:bg-brand-600"
                       >
                         {isSaving ? "Creating..." : "Create"}
                       </Button>
@@ -379,8 +381,8 @@ const AdminVouchersPage = () => {
               <Card key={voucher.id}>
                 <CardContent className="p-4 flex items-center justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-orange-50 rounded-xl flex items-center justify-center">
-                      <Tag className="w-5 h-5 text-orange-500" />
+                    <div className="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+                      <Tag className="w-5 h-5 text-brand-500" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
@@ -397,7 +399,7 @@ const AdminVouchersPage = () => {
                           {voucher.isActive ? "Active" : "Inactive"}
                         </Badge>
                       </div>
-                      <p className="text-sm text-orange-500">
+                      <p className="text-sm text-brand-500">
                         {voucher.type === "PERCENTAGE"
                           ? `${voucher.value}% off`
                           : `${formatRupiah(voucher.value)} off`}
@@ -457,7 +459,7 @@ const AdminVouchersPage = () => {
             </p>
             <Button
               size="sm"
-              className="bg-orange-500 hover:bg-orange-600"
+              className="bg-brand-500 hover:bg-brand-600"
               onClick={() => setShowPromoForm(true)}
             >
               <Plus className="w-4 h-4 mr-1" /> Create Promo
@@ -519,7 +521,7 @@ const AdminVouchersPage = () => {
                               type: e.target.value as any,
                             }))
                           }
-                          className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-orange-500"
+                          className="w-full px-3 py-2 border border-input rounded-lg text-sm bg-background focus:outline-none focus:border-brand-500"
                         >
                           <option value="PERCENTAGE">Percentage</option>
                           <option value="FIXED">Fixed</option>
@@ -599,7 +601,7 @@ const AdminVouchersPage = () => {
                       <Button
                         type="submit"
                         disabled={isSaving}
-                        className="flex-1 bg-orange-500 hover:bg-orange-600"
+                        className="flex-1 bg-brand-500 hover:bg-brand-600"
                       >
                         {isSaving ? "Creating..." : "Create"}
                       </Button>

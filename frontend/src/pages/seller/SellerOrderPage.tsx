@@ -17,6 +17,7 @@ import {
   CheckCircle2,
   Truck,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const statusTabs = [
   { key: "", label: "Semua" },
@@ -33,7 +34,7 @@ const statusConfig: Record<string, { label: string; color: string }> = {
   PAID: { label: "Dibayar — Perlu Diproses", color: "bg-blue-100 text-blue-700" },
   PROCESSING: { label: "Sedang Diproses", color: "bg-purple-100 text-purple-700" },
   READY_FOR_PICKUP: { label: "Siap Pickup Driver", color: "bg-indigo-100 text-indigo-700" },
-  ON_DELIVERY: { label: "Sedang Dikirim", color: "bg-orange-100 text-orange-700" },
+  ON_DELIVERY: { label: "Sedang Dikirim", color: "bg-brand-100 text-brand-700" },
   DELIVERED: { label: "Terkirim", color: "bg-teal-100 text-teal-700" },
   COMPLETED: { label: "Selesai", color: "bg-green-100 text-green-700" },
   CANCELLED: { label: "Dibatalkan", color: "bg-red-100 text-red-700" },
@@ -103,6 +104,7 @@ const SellerOrdersPage = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <BackButton fallback="/seller/store"/>
 
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
@@ -161,8 +163,8 @@ const SellerOrdersPage = () => {
               onClick={() => setActiveTab(tab.key)}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap border transition-colors shrink-0 ${
                 activeTab === tab.key
-                  ? "bg-orange-500 text-white border-orange-500"
-                  : "border-border text-muted-foreground hover:border-orange-400 bg-background"
+                  ? "bg-brand-500 text-white border-brand-500"
+                  : "border-border text-muted-foreground hover:border-brand-400 bg-background"
               }`}
             >
               {tab.label}
@@ -185,7 +187,7 @@ const SellerOrdersPage = () => {
       {/* Orders */}
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
         </div>
       ) : filteredOrders.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed rounded-2xl bg-muted/10">
@@ -244,7 +246,7 @@ const SellerOrdersPage = () => {
                       </p>
                     </div>
 
-                    <p className="font-black text-lg text-orange-500 shrink-0">
+                    <p className="font-black text-lg text-brand-500 shrink-0">
                       {formatRupiah(Number(order.totalAmount))}
                     </p>
                   </div>
@@ -252,7 +254,7 @@ const SellerOrdersPage = () => {
                   {/* Delivery address */}
                   {(order as any).address && (
                     <div className="flex items-start gap-2 bg-muted/30 rounded-xl p-3 mb-4">
-                      <MapPin className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
                       <div className="text-xs text-muted-foreground">
                         <span className="font-medium text-foreground">
                           {(order as any).address.recipientName}
@@ -308,7 +310,7 @@ const SellerOrdersPage = () => {
                     </div>
                     <div className="flex justify-between font-bold text-foreground border-t border-border pt-1 mt-1">
                       <span>Total</span>
-                      <span className="text-orange-500">
+                      <span className="text-brand-500">
                         {formatRupiah(Number(order.totalAmount))}
                       </span>
                     </div>
@@ -354,7 +356,7 @@ const SellerOrdersPage = () => {
                     )}
 
                     {order.status === "ON_DELIVERY" && (
-                      <div className="flex items-center gap-2 text-orange-500 text-sm font-semibold">
+                      <div className="flex items-center gap-2 text-brand-500 text-sm font-semibold">
                         <Truck className="w-4 h-4" />
                         Sedang dalam perjalanan ke pembeli
                       </div>

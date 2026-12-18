@@ -49,7 +49,7 @@ const ProductDetailPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
@@ -70,13 +70,13 @@ const ProductDetailPage = () => {
 };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Back Button */}
       <Button
         variant="ghost"
         size="sm"
         onClick={() => navigate(-1)}
-        className="mb-6 text-muted-foreground hover:text-orange-500 hover:bg-orange-500/5 transition-all rounded-lg"
+        className="mb-6 text-muted-foreground hover:text-brand-500 hover:bg-brand-500/5 transition-all rounded-lg"
       >
         <ChevronLeft className="w-4 h-4 mr-1.5" /> Back to Products
       </Button>
@@ -84,7 +84,7 @@ const ProductDetailPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16">
         {/* Images Column */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="bg-card rounded-2xl overflow-hidden aspect-square border border-border/60 shadow-sm relative group flex items-center justify-center p-6 bg-grid-pattern">
+          <div className="bg-card rounded-2xl overflow-hidden aspect-square border border-border/60 shadow-sm relative group flex items-center justify-center p-6">
             {product.images?.[selectedImage] ? (
               <img
                 src={product.images[selectedImage].url}
@@ -97,7 +97,7 @@ const ProductDetailPage = () => {
               </div>
             )}
             {product.stock === 0 && (
-              <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-[2px] flex items-center justify-center z-10">
+              <div className="absolute inset-0 bg-brand-900/40 backdrop-blur-[2px] flex items-center justify-center z-10">
                 <Badge variant="destructive" className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full shadow-lg">
                   Out of Stock
                 </Badge>
@@ -113,8 +113,8 @@ const ProductDetailPage = () => {
                   onClick={() => setSelectedImage(i)}
                   className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${
                     selectedImage === i
-                      ? "border-orange-500 shadow-md scale-[1.02]"
-                      : "border-border hover:border-orange-300 hover:scale-[1.01]"
+                      ? "border-brand-500 shadow-md scale-[1.02]"
+                      : "border-border hover:border-brand-300 hover:scale-[1.01]"
                   }`}
                 >
                   <img
@@ -131,7 +131,7 @@ const ProductDetailPage = () => {
         {/* Details Column */}
         <div className="lg:col-span-6 space-y-6">
           <div className="space-y-3">
-            <Badge variant="secondary" className="bg-orange-500/10 text-orange-600 hover:bg-orange-500/15 border-none px-3 py-1 font-semibold rounded-full text-xs">
+            <Badge variant="secondary" className="bg-brand-500/10 text-brand-600 hover:bg-brand-500/15 border-none px-3 py-1 font-semibold rounded-full text-xs">
               {product.category.name}
             </Badge>
             <h1 className="text-3xl font-black text-foreground tracking-tight leading-tight">
@@ -160,7 +160,7 @@ const ProductDetailPage = () => {
           </div>
 
           <div className="py-4 border-y border-border/60">
-            <p className="text-3xl font-black text-orange-500">
+            <p className="text-3xl font-black text-brand-500">
               Rp {Number(product.price).toLocaleString("id-ID")}
             </p>
           </div>
@@ -168,13 +168,13 @@ const ProductDetailPage = () => {
           {/* Specs List */}
           <div className="flex flex-wrap gap-4 text-sm">
             <div className="flex items-center gap-2 px-3.5 py-2 bg-muted/40 rounded-xl border border-border/40">
-              <Package className="w-4 h-4 text-orange-500" />
+              <Package className="w-4 h-4 text-brand-500" />
               <span className="font-semibold text-foreground">
                 {product.stock > 0 ? `${product.stock} units available` : "Sold out"}
               </span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-2 bg-muted/40 rounded-xl border border-border/40">
-              <Weight className="w-4 h-4 text-orange-500" />
+              <Weight className="w-4 h-4 text-brand-500" />
               <span className="font-semibold text-foreground">{product.weight} grams</span>
             </div>
           </div>
@@ -215,7 +215,7 @@ const ProductDetailPage = () => {
             </div>
 
             <Button
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white rounded-xl py-6 font-bold shadow-lg shadow-orange-500/10 hover:shadow-orange-500/25 transition-all duration-300"
+              className="w-full bg-brand-500 hover:bg-brand-600 text-white rounded-xl py-6 font-bold shadow-lg shadow-brand-500/10 hover:shadow-brand-500/25 transition-all duration-300"
               disabled={product.stock === 0}
               onClick={handleAddToCart}
             >
@@ -227,20 +227,20 @@ const ProductDetailPage = () => {
           {/* Store Info Card */}
           {product.store && (
             <Card
-              className="cursor-pointer hover:shadow-md transition-all duration-300 hover:border-orange-500/30 overflow-hidden border-border/60"
+              className="cursor-pointer hover:shadow-md transition-all duration-300 hover:border-brand-500/30 overflow-hidden border-border/60"
               onClick={() => navigate(`/store/${product.store!.slug}`)}
             >
               <CardContent className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center shrink-0 border border-orange-500/25">
-                    <Store className="w-5 h-5 text-orange-500" />
+                  <div className="w-12 h-12 bg-brand-500/10 rounded-xl flex items-center justify-center shrink-0 border border-brand-500/25">
+                    <Store className="w-5 h-5 text-brand-500" />
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground font-semibold">Sold & Shipped By</p>
                     <p className="text-sm font-bold text-foreground">{product.store.name}</p>
                   </div>
                 </div>
-                <div className="text-xs font-bold text-orange-500 flex items-center gap-1">
+                <div className="text-xs font-bold text-brand-500 flex items-center gap-1">
                   Visit Store <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </CardContent>
@@ -265,7 +265,7 @@ const ProductDetailPage = () => {
                 <CardContent className="p-5 space-y-3">
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-orange-500/10 rounded-full flex items-center justify-center shrink-0 text-orange-600 font-black text-sm border border-orange-500/20">
+                      <div className="w-10 h-10 bg-brand-500/10 rounded-full flex items-center justify-center shrink-0 text-brand-600 font-black text-sm border border-brand-500/20">
                         {review.user.name.charAt(0).toUpperCase()}
                       </div>
                       <div>

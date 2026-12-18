@@ -6,21 +6,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import {
-  ChevronLeft,
-  MapPin,
-  Package,
-  Loader2,
-  X,
-  Truck,
-} from "lucide-react";
+import { ChevronLeft, MapPin, Package, Loader2, X, Truck } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const statusConfig: Record<OrderStatus, { label: string; color: string }> = {
-  PENDING_PAYMENT: { label: "Pending Payment", color: "bg-yellow-100 text-yellow-700" },
+  PENDING_PAYMENT: {
+    label: "Pending Payment",
+    color: "bg-yellow-100 text-yellow-700",
+  },
   PAID: { label: "Paid", color: "bg-blue-100 text-blue-700" },
   PROCESSING: { label: "Processing", color: "bg-purple-100 text-purple-700" },
-  READY_FOR_PICKUP: { label: "Ready for Pickup", color: "bg-indigo-100 text-indigo-700" },
-  ON_DELIVERY: { label: "On Delivery", color: "bg-orange-100 text-orange-700" },
+  READY_FOR_PICKUP: {
+    label: "Ready for Pickup",
+    color: "bg-indigo-100 text-indigo-700",
+  },
+  ON_DELIVERY: { label: "On Delivery", color: "bg-brand-100 text-brand-700" },
   DELIVERED: { label: "Delivered", color: "bg-teal-100 text-teal-700" },
   COMPLETED: { label: "Completed", color: "bg-green-100 text-green-700" },
   CANCELLED: { label: "Cancelled", color: "bg-red-100 text-red-700" },
@@ -28,8 +28,7 @@ const statusConfig: Record<OrderStatus, { label: string; color: string }> = {
   RETURNED: { label: "Returned", color: "bg-gray-100 text-gray-700" },
 };
 
-const formatRupiah = (n: number) =>
-  `Rp ${Number(n).toLocaleString("id-ID")}`;
+const formatRupiah = (n: number) => `Rp ${Number(n).toLocaleString("id-ID")}`;
 
 const OrderDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -68,7 +67,7 @@ const OrderDetailPage = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
@@ -80,14 +79,7 @@ const OrderDetailPage = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => navigate("/orders")}
-        className="mb-4 text-muted-foreground"
-      >
-        <ChevronLeft className="w-4 h-4 mr-1" /> Back to Orders
-      </Button>
+      <BackButton fallback="/orders" label="Back to Orders" />
 
       <div className="flex items-start justify-between mb-6 flex-wrap gap-3">
         <div>
@@ -113,7 +105,6 @@ const OrderDetailPage = () => {
       </div>
 
       <div className="space-y-4">
-
         {/* Store */}
         <Card>
           <CardHeader className="pb-2">
@@ -143,7 +134,7 @@ const OrderDetailPage = () => {
                     {formatRupiah(Number(item.price))} × {item.quantity}
                   </p>
                 </div>
-                <p className="text-sm font-semibold text-orange-500 shrink-0">
+                <p className="text-sm font-semibold text-brand-500 shrink-0">
                   {formatRupiah(Number(item.subtotal))}
                 </p>
               </div>
@@ -156,13 +147,17 @@ const OrderDetailPage = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-orange-500" />
+                <MapPin className="w-4 h-4 text-brand-500" />
                 Delivery Address
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm font-medium">{order.address.recipientName}</p>
-              <p className="text-sm text-muted-foreground">{order.address.phone}</p>
+              <p className="text-sm font-medium">
+                {order.address.recipientName}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {order.address.phone}
+              </p>
               <p className="text-sm text-muted-foreground mt-1">
                 {order.address.street}, {order.address.city},{" "}
                 {order.address.province} {order.address.postalCode}
@@ -176,7 +171,7 @@ const OrderDetailPage = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
-                <Truck className="w-4 h-4 text-orange-500" />
+                <Truck className="w-4 h-4 text-brand-500" />
                 Delivery Status
               </CardTitle>
             </CardHeader>
@@ -212,7 +207,7 @@ const OrderDetailPage = () => {
             )}
             <div className="border-t border-border pt-2 flex justify-between font-bold">
               <span>Total</span>
-              <span className="text-orange-500">
+              <span className="text-brand-500">
                 {formatRupiah(Number(order.totalAmount))}
               </span>
             </div>

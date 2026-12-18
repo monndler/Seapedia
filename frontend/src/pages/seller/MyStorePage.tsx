@@ -71,9 +71,9 @@ const MyStorePage = () => {
       label: "Total Pesanan",
       value: 0,
       icon: ShoppingBag,
-      color: "text-orange-600",
-      bg: "bg-orange-50",
-      border: "border-orange-100",
+      color: "text-brand-600",
+      bg: "bg-brand-50",
+      border: "border-brand-100",
       path: "/seller/orders",
     },
     {
@@ -101,7 +101,7 @@ const MyStorePage = () => {
       label: "Tambah Produk",
       desc: "Daftarkan produk baru ke toko",
       icon: Plus,
-      color: "bg-orange-500 hover:bg-orange-600",
+      color: "bg-brand-500 hover:bg-brand-600",
       path: "/seller/products/create",
     },
     {
@@ -239,12 +239,12 @@ const MyStorePage = () => {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-base font-bold flex items-center gap-2">
-            <Package className="w-5 h-5 text-orange-500" />
+            <Package className="w-5 h-5 text-brand-500" />
             Produk Saya
           </CardTitle>
           <Button
             size="sm"
-            className="bg-orange-500 hover:bg-orange-600 rounded-xl font-bold"
+            className="bg-brand-500 hover:bg-brand-600 rounded-xl font-bold"
             onClick={() => navigate("/seller/products/create")}
           >
             <Plus className="w-4 h-4 mr-1.5" />
@@ -254,15 +254,15 @@ const MyStorePage = () => {
         <CardContent>
           {!store.products || store.products.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-20 h-20 bg-orange-100 rounded-3xl flex items-center justify-center mb-4">
-                <Package className="w-10 h-10 text-orange-300" />
+              <div className="w-20 h-20 bg-brand-100 rounded-3xl flex items-center justify-center mb-4">
+                <Package className="w-10 h-10 text-brand-300" />
               </div>
               <p className="font-bold text-foreground text-lg mb-1">Belum ada produk</p>
               <p className="text-sm text-muted-foreground mb-6 max-w-sm">
                 Tambahkan produk pertama kamu untuk mulai berjualan di Seapedia.
               </p>
               <Button
-                className="bg-orange-500 hover:bg-orange-600 rounded-xl font-bold px-6"
+                className="bg-brand-500 hover:bg-brand-600 rounded-xl font-bold px-6"
                 onClick={() => navigate("/seller/products/create")}
               >
                 <Plus className="w-4 h-4 mr-2" />
@@ -274,7 +274,7 @@ const MyStorePage = () => {
               {store.products.map((product) => (
                 <div
                   key={product.id}
-                  className="border border-border/60 rounded-2xl overflow-hidden hover:border-orange-300 hover:shadow-md transition-all duration-200 cursor-pointer group"
+                  className="border border-border/60 rounded-2xl overflow-hidden hover:border-brand-300 hover:shadow-md transition-all duration-200 cursor-pointer group"
                   onClick={() => navigate(`/seller/products/${product.id}/edit`)}
                 >
                   {/* Product Image */}
@@ -297,7 +297,7 @@ const MyStorePage = () => {
                             e.stopPropagation();
                             navigate(`/products/${store.slug}/${product.slug}`);
                           }}
-                          className="w-7 h-7 bg-white rounded-lg flex items-center justify-center shadow-sm hover:bg-orange-50"
+                          className="w-7 h-7 bg-white rounded-lg flex items-center justify-center shadow-sm hover:bg-brand-50"
                           title="Lihat produk"
                         >
                           <Eye className="w-3.5 h-3.5 text-gray-700" />
@@ -308,7 +308,7 @@ const MyStorePage = () => {
                             e.stopPropagation();
                             navigate(`/seller/products/${product.id}/edit`);
                           }}
-                          className="w-7 h-7 bg-white rounded-lg flex items-center justify-center shadow-sm hover:bg-orange-50"
+                          className="w-7 h-7 bg-white rounded-lg flex items-center justify-center shadow-sm hover:bg-brand-50"
                           title="Edit produk"
                         >
                           <Edit className="w-3.5 h-3.5 text-gray-700" />
@@ -325,7 +325,7 @@ const MyStorePage = () => {
 
                   <div className="p-3">
                     <p className="text-sm font-semibold text-foreground truncate">{product.name}</p>
-                    <p className="text-sm font-black text-orange-500 mt-1">
+                    <p className="text-sm font-black text-brand-500 mt-1">
                       Rp {Number(product.price).toLocaleString("id-ID")}
                     </p>
                     <div className="flex items-center justify-between mt-1.5">

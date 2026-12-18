@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Star, MessageSquare, Send, Quote } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 import { toast } from "sonner";
 
 const ReviewSection = () => {
@@ -51,7 +51,7 @@ const ReviewSection = () => {
     e.preventDefault();
 
     if (!reviewerName.trim() || !comment.trim() || rating === 0) {
-      toast.error("Please fill in your name, rating, and comment.");
+      toast.error("Add your name, a rating and a comment.");
       return;
     }
 
@@ -62,7 +62,7 @@ const ReviewSection = () => {
         rating,
         comment: comment.trim(),
       });
-      toast.success("Thanks for your feedback!");
+      toast.success("Review posted.");
       setComment("");
       setRating(0);
       loadReviews();
@@ -75,27 +75,25 @@ const ReviewSection = () => {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center max-w-xl mx-auto mb-12">
-        <h2 className="text-2xl font-bold text-foreground flex items-center justify-center gap-2">
-          <MessageSquare className="w-5 h-5 text-orange-500" /> What People Say About SEAPEDIA
-        </h2>
-        <p className="text-sm text-muted-foreground mt-2">
-          Share your experience with the app — no purchase needed.
+      <div className="mb-8 max-w-xl">
+        <h2 className="text-2xl font-bold text-foreground">What people say about Seapedia</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Rate the app. You do not need to have bought anything.
         </p>
         {total > 0 && (
-          <div className="flex items-center justify-center gap-1.5 mt-3">
-            <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-            <span className="text-sm font-bold text-foreground">{avgRating.toFixed(1)}</span>
-            <span className="text-xs text-muted-foreground">({total} reviews)</span>
+          <div className="mt-3 flex items-center gap-1.5">
+            <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+            <span className="text-sm font-bold text-foreground tabular">{avgRating.toFixed(1)}</span>
+            <span className="text-xs text-muted-foreground tabular">({total} reviews)</span>
           </div>
         )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         {/* Review Form */}
-        <Card className="lg:col-span-2 border border-border/60 rounded-2xl h-fit">
+        <Card className="h-fit lg:col-span-2">
           <CardContent className="p-6">
-            <h3 className="font-bold text-foreground mb-4">Leave a review</h3>
+            <h3 className="mb-4 text-lg font-bold text-foreground">Leave a review</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="reviewerName">Name</Label>
@@ -118,7 +116,8 @@ const ReviewSection = () => {
                       onClick={() => setRating(star)}
                       onMouseEnter={() => setHoverRating(star)}
                       onMouseLeave={() => setHoverRating(0)}
-                      className="p-0.5"
+                      aria-label={`${star} star${star > 1 ? "s" : ""}`}
+                      className="rounded p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Star
                         className={`w-6 h-6 transition-colors ${
@@ -136,7 +135,7 @@ const ReviewSection = () => {
                 <Label htmlFor="comment">Comment</Label>
                 <Textarea
                   id="comment"
-                  placeholder="Tell us about your experience using SEAPEDIA..."
+                  placeholder="How was your experience?"
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   maxLength={500}
@@ -147,13 +146,9 @@ const ReviewSection = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white rounded-full font-bold"
+                className="w-full"
               >
-                {isSubmitting ? "Submitting..." : (
-                  <span className="flex items-center gap-2">
-                    Submit Review <Send className="w-4 h-4" />
-                  </span>
-                )}
+                {isSubmitting ? "Posting..." : "Post review"}
               </Button>
             </form>
           </CardContent>
@@ -171,13 +166,13 @@ const ReviewSection = () => {
             <div className="flex flex-col items-center justify-center h-full py-16 border border-dashed rounded-3xl text-center bg-muted/20">
               <Quote className="w-10 h-10 text-muted-foreground/30 mb-3" />
               <p className="text-sm font-semibold text-muted-foreground">
-                No reviews yet — be the first to share your experience!
+                No reviews yet. Write the first one.
               </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {reviews.map((review) => (
-                <Card key={review.id} className="border border-border/60 rounded-2xl">
+                <Card key={review.id}>
                   <CardContent className="p-5 space-y-3">
                     <div className="flex items-center gap-1">
                       {Array.from({ length: 5 }).map((_, i) => (
@@ -192,7 +187,7 @@ const ReviewSection = () => {
                       ))}
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed line-clamp-4">
-                      "{review.comment}"
+                      {review.comment}
                     </p>
                     <p className="text-xs font-bold text-foreground pt-1 border-t border-border/50">
                       {review.reviewerName}

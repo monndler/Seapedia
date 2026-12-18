@@ -53,7 +53,7 @@ const StoreDetailPage = () => {
         <p className="text-sm text-muted-foreground mt-1 mb-6">
           {error || "This store may have been removed or does not exist."}
         </p>
-        <Link to="/products" className="text-orange-500 font-bold text-sm inline-flex items-center gap-1">
+        <Link to="/products" className="text-brand-500 font-bold text-sm inline-flex items-center gap-1">
           <ArrowLeft className="w-4 h-4" /> Back to catalog
         </Link>
       </div>
@@ -84,7 +84,7 @@ const StoreDetailPage = () => {
   return (
     <div className="pb-20 bg-background min-h-screen">
       {/* Store Banner */}
-      <section className="relative bg-slate-950 border-b border-slate-900 overflow-hidden">
+      <section className="relative bg-brand-900 border-b border-brand-800 overflow-hidden">
         {store.bannerUrl ? (
           <img
             src={store.bannerUrl}
@@ -92,25 +92,25 @@ const StoreDetailPage = () => {
             className="w-full h-40 sm:h-56 object-cover opacity-60"
           />
         ) : (
-          <div className="w-full h-40 sm:h-56 bg-gradient-to-br from-slate-900 to-slate-950" />
+          <div className="w-full h-40 sm:h-56 bg-gradient-to-br from-brand-800 to-brand-900" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/40 to-transparent" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative -mt-14 pb-6">
           <div className="flex items-end gap-4">
-            <div className="w-24 h-24 rounded-2xl bg-slate-900 border-4 border-background flex items-center justify-center overflow-hidden shadow-xl shrink-0">
+            <div className="w-24 h-24 rounded-2xl bg-brand-800 border-4 border-background flex items-center justify-center overflow-hidden shadow-xl shrink-0">
               {store.logoUrl ? (
                 <img src={store.logoUrl} alt={store.name} className="w-full h-full object-cover" />
               ) : (
-                <StoreIcon className="w-10 h-10 text-orange-500" />
+                <StoreIcon className="w-10 h-10 text-brand-500" />
               )}
             </div>
             <div className="pb-2">
               <h1 className="text-xl sm:text-2xl font-black text-white">{store.name}</h1>
               <div className="flex items-center gap-2 mt-1">
-                <Badge className="bg-orange-500/20 text-orange-400 border border-orange-500/30 text-[10px] font-bold uppercase tracking-wide">
+                <Badge className="bg-brand-500/20 text-brand-400 border border-brand-500/30 text-[10px] font-bold uppercase tracking-wide">
                   Official Store
                 </Badge>
-                <span className="text-xs text-slate-400 flex items-center gap-1">
+                <span className="text-xs text-brand-300 flex items-center gap-1">
                   <Package className="w-3.5 h-3.5" /> {products.length} products
                 </span>
               </div>

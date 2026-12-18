@@ -20,6 +20,7 @@ import {
   Phone,
   AlertCircle,
 } from "lucide-react";
+import BackButton from "@/components/common/BackButton";
 
 const formatRupiah = (n: number) =>
   `Rp ${Number(n).toLocaleString("id-ID")}`;
@@ -132,6 +133,7 @@ const DriverJobsPage = () => {
 
           {/* Header */}
           <div className="flex items-start justify-between gap-3 mb-4">
+            <BackButton fallback="/driver/dashboard"/>
             <div>
               <p className="text-[11px] text-muted-foreground font-semibold uppercase tracking-wider mb-0.5">
                 Order #{job.order.id.slice(0, 8).toUpperCase()}
@@ -157,8 +159,8 @@ const DriverJobsPage = () => {
           <div className="bg-muted/40 rounded-xl p-3.5 mb-4">
             <div className="flex items-start gap-2.5">
               <div className="flex flex-col items-center gap-1 mt-0.5">
-                <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center">
-                  <Store className="w-3 h-3 text-orange-500" />
+                <div className="w-6 h-6 bg-brand-100 rounded-full flex items-center justify-center">
+                  <Store className="w-3 h-3 text-brand-500" />
                 </div>
                 <div className="w-0.5 h-4 bg-border" />
                 <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
