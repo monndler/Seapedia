@@ -11,7 +11,7 @@
 
 *A fullstack multi-role marketplace built for COMPFEST 18 Software Engineering Academy. Supports buyers, sellers, drivers, and admins in one unified platform — from product listing to wallet-based checkout to delivery tracking.*
 
-[🚀 Live Demo](#) • [📖 Documentation](#documentation) • [🛠️ Setup Guide](#quick-start) • [🏗️ Architecture](#architecture)
+[🚀 Live Demo](https://seapedia-lemon.vercel.app/) • [📖 Documentation](#documentation) • [🛠️ Setup Guide](#quick-start) • [🏗️ Architecture](#architecture)
 
 </div>
 
@@ -105,7 +105,7 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Radityaaa27/Seapedia.git
+git clone https://github.com/monndler/Seapedia.git
 cd Seapedia
 ```
 
@@ -563,11 +563,10 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 <div align="center">
 
-**Built with ❤️ by [Radityaaa27](https://github.com/Radityaaa27)**
+**Built with ❤️ by [monndler](https://github.com/monndler)**
 
 *A fullstack marketplace project built for COMPFEST 18 Software Engineering Academy.*
 
 [⬆ Back to Top](#seapedia---fullstack-marketplace-platform)
 
 </div>
-```
