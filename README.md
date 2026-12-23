@@ -483,7 +483,7 @@ All passwords: `Password123`
 - [x] Phase 5 — Driver Dashboard & Delivery Flow
 - [x] Phase 6 — Admin Dashboard & Marketplace Management
 - [x] Phase 7 — Security Hardening, Seed Data & Documentation
-- [ ] Phase 8 — Deployment (Render + Neon + Vercel)
+- [x] Phase 8 — Deployment (Neon + Vercel)
 
 ---
 
