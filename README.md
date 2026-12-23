@@ -15,22 +15,32 @@
 
 </div>
 
+## 📸 Screenshots
+
+| Home | Checkout |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Checkout](docs/screenshots/checkout.png) |
+
+| Seller | Driver |
+|---|---|
+| ![Seller](docs/screenshots/seller.png) | ![Driver](docs/screenshots/driver.png) |
+
 ---
 
 ## 📋 Table of Contents
 
-- [About The Project](#about-the-project)
-- [Prerequisites](#prerequisites)
-- [Quick Start](#quick-start)
+- [About The Project](#-about-the-project)
+- [Prerequisites](#-prerequisites)
+- [Quick Start](#-quick-start)
 - [Tech Stack](#tech-stack)
 - [Architecture](#architecture)
-- [Features](#features)
-- [API Documentation](#api-documentation)
-- [Demo Accounts](#demo-accounts)
-- [Available Scripts](#available-scripts)
-- [Development Roadmap](#development-roadmap)
-- [Contributing](#contributing)
-- [License](#license)
+- [Features](#-features)
+- [API Documentation](#-api-documentation)
+- [Demo Accounts](#-demo-accounts)
+- [Available Scripts](#-available-scripts)
+- [Development Roadmap](#-development-roadmap)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
@@ -433,7 +443,6 @@ All passwords: `Password123`
 
 | Role | Email | Wallet Balance |
 |------|-------|-----------------|
-| 👑 Admin | admin@seapedia.com | Rp 0 |
 | 🛍️ Buyer | buyer@seapedia.com | Rp 500.000 |
 | 🏪 Seller | seller@seapedia.com | Rp 250.000 |
 | 🚚 Driver | driver@seapedia.com | Rp 150.000 |
