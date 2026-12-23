@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { storeService } from "../../services/storeService";
+import { orderService } from "../../services/orderService";
 import { Store } from "../../types/storeTypes";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,16 @@ const MyStorePage = () => {
   const navigate = useNavigate();
   const [store, setStore] = useState<Store | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [totalOrders, setTotalOrders] = useState<number | string>("-");
+
+useEffect(() => {
+  orderService
+    .getSellerOrders(1)
+    .then((res) => {
+      setTotalOrders(res.meta?.total ?? res.meta?.totalItems ?? res.data.length);
+    })
+    .catch(() => setTotalOrders("-"));
+}, []);
 
   useEffect(() => {
     const fetchStore = async () => {
@@ -69,7 +80,7 @@ const MyStorePage = () => {
     },
     {
       label: "Total Pesanan",
-      value: 0,
+      value: totalOrders,
       icon: ShoppingBag,
       color: "text-brand-600",
       bg: "bg-brand-50",

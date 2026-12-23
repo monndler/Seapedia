@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { useAvailableJobs } from "@/hooks/useAvailableJobs";
 import {
   Truck,
   DollarSign,
@@ -35,7 +36,7 @@ const DriverDashboardPage = () => {
       .catch(() => toast.error("Gagal memuat data earnings."))
       .finally(() => setIsLoading(false));
   }, []);
-
+const availableJobs = useAvailableJobs();
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh] gap-3">
@@ -82,6 +83,14 @@ const DriverDashboardPage = () => {
       bg: isOnline ? "bg-green-50" : "bg-gray-50",
       border: isOnline ? "border-green-100" : "border-gray-100",
     },
+    {
+  label: "Job Tersedia",
+  value: availableJobs?.length ?? "-",
+  icon: Truck,
+  color: "text-yellow-600",
+  bg: "bg-yellow-50",
+  border: "border-yellow-100",
+},
   ];
 
   return (

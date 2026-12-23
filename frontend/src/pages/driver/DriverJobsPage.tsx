@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { useAvailableJobs } from "@/hooks/useAvailableJobs";
 import {
   Truck,
   MapPin,
@@ -77,6 +78,13 @@ const DriverJobsPage = () => {
   useEffect(() => {
     fetchJobs();
   }, []);
+
+  const latestJobs = useAvailableJobs();
+
+  useEffect(() => {
+    if (latestJobs) setAvailableJobs(latestJobs);
+  }, [latestJobs]);
+  
 
   const handleAccept = async (deliveryId: string) => {
     setActionLoading(deliveryId);
